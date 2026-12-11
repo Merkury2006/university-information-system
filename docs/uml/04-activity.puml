@@ -1,0 +1,20 @@
+@startuml
+title Диаграмма активностей — прецедент «Просмотреть структуру университета»
+
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam activityFontSize 13
+skinparam activityDiamondFontSize 12
+
+start
+:Сотрудник запрашивает структуру\nуниверситета;
+:Получить список факультетов\nuniversity.getFaculties();
+while (Есть непросмотренные\nфакультеты?) is (да)
+  :Получить кафедры факультета\nfaculty.getInstitutes();
+  :Получить декана факультета\nfaculty.getDean();
+  :Вывести факультет, кафедры\nи декана;
+endwhile (нет)
+:Завершить просмотр;
+stop
+
+@enduml

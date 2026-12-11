@@ -1,0 +1,27 @@
+@startuml
+title Диаграмма прецедентов — «Университетская информационная система»
+
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam usecaseFontSize 14
+skinparam actorFontSize 14
+skinparam packageStyle rectangle
+
+actor "Сотрудник\nуниверситета" as Employee
+
+rectangle "Университетская информационная система" {
+  usecase "Просмотреть структуру\nуниверситета" as UC1
+  usecase "Просмотреть список\nсотрудников" as UC2
+  usecase "Просмотреть учебные\nкурсы" as UC3
+  usecase "Просмотреть проекты\nи участие" as UC4
+  usecase "Учесть часы участия\nв проекте" as UC5
+}
+
+Employee --> UC1
+Employee --> UC2
+Employee --> UC3
+Employee --> UC4
+Employee --> UC5
+
+@enduml

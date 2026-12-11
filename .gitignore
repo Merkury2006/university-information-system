@@ -1,0 +1,20 @@
+out/
+sources.txt
+*.class
+*.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+docs/*.lck
+docs/.*.lck
+docs/*.bak_*
+
+# OS
+Thumbs.db
+.DS_Store

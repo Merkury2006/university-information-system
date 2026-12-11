@@ -1,0 +1,37 @@
+@startuml
+title Диаграмма последовательности — прецедент «Учесть часы участия в проекте»
+
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam sequenceMessageAlign center
+autonumber
+
+actor "Сотрудник" as User
+participant "university :\nUniversity" as Univ
+participant "project :\nProject" as Proj
+participant "associate :\nResearchAssociate" as RA
+participant "participation :\nParticipation" as Part
+
+User -> Univ : recordParticipation(associate, project, hours)
+activate Univ
+
+Univ -> Proj : addParticipation(associate, hours)
+activate Proj
+
+Proj -> Part : <<create>> Participation(associate, this, hours)
+activate Part
+Part --> Proj : participation
+deactivate Part
+
+Proj -> RA : addProject(project)
+activate RA
+RA --> Proj
+deactivate RA
+
+Proj --> Univ : participation
+deactivate Proj
+
+Univ --> User : «часы учтены»
+deactivate Univ
+
+@enduml
