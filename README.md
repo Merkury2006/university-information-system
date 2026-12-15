@@ -262,4 +262,6 @@ java -jar plantuml.jar -tpng docs/uml/*.puml
   (11 классов).
 - `docs/reverse-class-diagram.png` — диаграмма классов reverse-модели.
 
+![Диаграмма классов reverse-модели](docs/reverse-class-diagram.png)
+
 
