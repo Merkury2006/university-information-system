@@ -1,27 +1,78 @@
-@startuml
+@startuml 01-use-case
+' Диаграмма прецедентов единственной системы
+' «Университетская информационная система».
 title Диаграмма прецедентов — «Университетская информационная система»
 
-left to right direction
+skinparam dpi 160
+skinparam defaultFontName "DejaVu Sans"
 skinparam shadowing false
-skinparam defaultFontName "Segoe UI"
-skinparam usecaseFontSize 14
-skinparam actorFontSize 14
 skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #EAF2FB
+  BorderColor #4A6FA5
+  ArrowColor #4A6FA5
+  FontSize 12
+}
+skinparam actor {
+  BackgroundColor #FDF2E3
+  BorderColor #B07D3C
+  FontSize 12
+}
+skinparam note {
+  BackgroundColor #FFF8DC
+  BorderColor #C9B458
+  FontSize 10
+}
+left to right direction
 
-actor "Сотрудник\nуниверситета" as Employee
+actor "Сотрудник\nотдела кадров" as HRStaff
+actor "Научный\nсотрудник" as ResearchStaff
+actor "Декан" as FacultyDean
+actor "Преподаватель" as Teacher
+
+FacultyDean --|> ResearchStaff
+Teacher --|> ResearchStaff
 
 rectangle "Университетская информационная система" {
-  usecase "Просмотреть структуру\nуниверситета" as UC1
-  usecase "Просмотреть список\nсотрудников" as UC2
-  usecase "Просмотреть учебные\nкурсы" as UC3
-  usecase "Просмотреть проекты\nи участие" as UC4
-  usecase "Учесть часы участия\nв проекте" as UC5
+  usecase "UC1\nСформировать штатное\nрасписание" as CreateStaffingPlan
+  usecase "UC2\nОткрыть вакансию" as OpenVacancy
+  usecase "UC3\nОформить приём\nсотрудника" as HireEmployee
+  usecase "UC4\nОформить увольнение\nсотрудника" as DismissEmployee
+  usecase "UC5\nПеревести сотрудника\nна кафедру" as TransferEmployee
+  usecase "UC6\nСформировать кадровый\nотчёт" as StaffReport
+  usecase "UC7\nУтвердить учебный\nплан" as ApproveCurriculum
+  usecase "UC8\nРаспределить учебную\nнагрузку" as DistributeWorkload
+  usecase "UC9\nСогласовать заявку\nна проект" as ApproveProjectApplication
+  usecase "UC10\nПросмотреть учебную\nнагрузку" as ViewWorkload
+  usecase "UC11\nПодать заявку\nна ведение курса" as SubmitCourseRequest
+  usecase "UC12\nЗарегистрировать\nпубликацию" as RegisterPublication
+  usecase "UC13\nПодать заявку на участие\nв проекте" as SubmitProjectApplication
+  usecase "UC14\nОтметить часы участия\nв проекте" as RecordProjectHours
+  usecase "UC15\nНайти сотрудника" as FindEmployee
 }
 
-Employee --> UC1
-Employee --> UC2
-Employee --> UC3
-Employee --> UC4
-Employee --> UC5
+HRStaff -- CreateStaffingPlan
+HRStaff -- OpenVacancy
+HRStaff -- HireEmployee
+HRStaff -- DismissEmployee
+HRStaff -- TransferEmployee
+HRStaff -- StaffReport
+HRStaff -- FindEmployee
+
+ResearchStaff -- RegisterPublication
+ResearchStaff -- SubmitProjectApplication
+ResearchStaff -- RecordProjectHours
+ResearchStaff -- FindEmployee
+
+FacultyDean -- StaffReport
+FacultyDean -- ApproveCurriculum
+FacultyDean -- DistributeWorkload
+FacultyDean -- ApproveProjectApplication
+FacultyDean -- ViewWorkload
+FacultyDean -- FindEmployee
+
+Teacher -- ViewWorkload
+Teacher -- SubmitCourseRequest
+Teacher -- FindEmployee
 
 @enduml
